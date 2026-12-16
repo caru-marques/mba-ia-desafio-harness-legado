@@ -14,7 +14,8 @@
 //   node scripts/lib/free-port.mjs 4000       # tenta a 4000 primeiro
 
 import net from 'node:net'
-import { pathToFileURL } from 'node:url'
+import { realpathSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 /**
  * Encontra uma porta TCP livre no host.
@@ -51,7 +52,8 @@ export function findFreePort(preferred = 0, host = '127.0.0.1') {
 
 // Execução direta: `node scripts/lib/free-port.mjs [portaPreferida]`.
 const invokedDirectly =
-  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
 
 if (invokedDirectly) {
   const preferred = Number(process.argv[2] || 0)

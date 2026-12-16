@@ -32,8 +32,9 @@
 //   node scripts/lib/state.mjs set API_PORT=4000 WEB_PORT=5173 [baseDir]
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { realpathSync } from 'node:fs'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 
 export const STATE_DIR = '.balcao'
 export const STATE_FILE = '.balcao/state.env'
@@ -88,7 +89,8 @@ export async function writeState(values, baseDir = process.cwd()) {
 
 // Execução direta: `node scripts/lib/state.mjs get CHAVE | set CHAVE=valor ...`.
 const invokedDirectly =
-  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
 
 if (invokedDirectly) {
   const [cmd, ...rest] = process.argv.slice(2)
