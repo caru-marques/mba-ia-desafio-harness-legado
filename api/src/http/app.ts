@@ -9,7 +9,10 @@ import { errorHandler, notFoundHandler } from './errors'
 
 export const app = express()
 
-app.use(cors({ origin: 'http://localhost:5173' }))
+// CORS reflete a origem do front: cada cópia tem o seu front numa porta dinâmica,
+// então a origem não pode ser fixa (a 5173 era um endereço fixo que quebrava a
+// segunda worktree).
+app.use(cors({ origin: true }))
 app.use(express.json())
 
 app.use('/api/health', healthRoutes)

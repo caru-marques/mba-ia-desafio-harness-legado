@@ -104,6 +104,7 @@ O projeto foi pensado para vários agentes trabalharem ao mesmo tempo, cada um n
 - Portas livres são alocadas na hora (API, front e banco), sem depender de `4000`/`5173`/`5432`.
 - Cada cópia sobe o seu **Postgres próprio** (`docker compose --project-name balcao-<id>`) com banco `balcao_<id>` e volume isolado.
 - Os **anexos** ficam em `.balcao/uploads/`, separados por cópia; o front de cada cópia recebe a URL da sua API via `web/.env` (`VITE_API_URL`).
+- O **CORS** da API reflete a origem do front (`origin: true`), então cada front conversa com a sua API em qualquer porta alocada — sem origem fixa (a `5173` de antes quebrava a segunda cópia).
 - A **seed** ficou idempotente (upsert por e-mail + chamados só com a base vazia), então rodar de novo não duplica nem falha.
 
 ### Correção das violações que já existiam
@@ -158,6 +159,5 @@ Por padrão a API usa o modo fake (`AI_MODE=fake`), que classifica os chamados p
 
 - **Chamado parado em "Em triagem"**: o worker caiu. Veja `.balcao/logs/worker.log`; derrube e suba de novo (`bash scripts/down.sh` e `bash scripts/up.sh`).
 - **Front em branco**: limpe o `localStorage` do navegador e faça login de novo.
-- **Erro de CORS**: abra o front na URL informada pelo `up.sh`, não em `127.0.0.1`.
 - **"A API não responde" no `up.sh`**: há estado em `.balcao/state.env` mas a cópia não está saudável. Rode `bash scripts/down.sh` e suba de novo.
 - **Seed**: é idempotente, então rodar de novo não duplica nem falha. Para zerar tudo, `bash scripts/down.sh` (remove o banco e o volume da cópia) e suba de novo.
