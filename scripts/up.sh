@@ -103,9 +103,11 @@ fi
 COPY_ID="$(node -e 'console.log(require("node:crypto").createHash("sha256").update(process.argv[1]).digest("hex").slice(0, 8))' "$ROOT")"
 PROJECT_NAME="balcao-$COPY_ID"
 DB_NAME="balcao_$COPY_ID"
-API_PORT="$(node "$FREE_PORT" 4000)"
-WEB_PORT="$(node "$FREE_PORT" 5173)"
-DB_PORT="$(node "$FREE_PORT" 5432)"
+# Cada porta é sondada no mesmo host em que o componente vai escutar: a API
+# (Express) e o Postgres (docker) escutam em wildcard, o front (Vite) em loopback.
+API_PORT="$(node "$FREE_PORT" 4000 0.0.0.0)"
+WEB_PORT="$(node "$FREE_PORT" 5173 127.0.0.1)"
+DB_PORT="$(node "$FREE_PORT" 5432 0.0.0.0)"
 UPLOAD_DIR="$ROOT/.balcao/uploads"
 JWT_SECRET="$(node -e 'console.log(require("node:crypto").randomBytes(32).toString("hex"))')"
 
@@ -166,7 +168,7 @@ log "subindo API, worker e front em background..."
 
 (
   cd "$ROOT/web"
-  nohup npm run dev -- --port "$WEB_PORT" >"$LOG_DIR/web.log" 2>&1 &
+  nohup npm run dev -- --port "$WEB_PORT" --host 127.0.0.1 >"$LOG_DIR/web.log" 2>&1 &
   echo $! > "$PID_DIR/web.pid"
 )
 
