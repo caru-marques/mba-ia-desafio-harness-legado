@@ -1,0 +1,182 @@
+api/eslint.config.mjs
+  s_3c37936220111e::t_0486effcdea23f 58
+api/src/services/auth-service.ts
+  s_3c37936220111e::t_76b8c9b94c267b 4
+  s_3c37936220111e::t_41591243ac4816 21
+  s_3c37936220111e::t_7481bed77c87b8 3
+  s_3c37936220111e::t_55842e50748470 43-48
+api/src/config/env.ts
+  s_3c37936220111e::t_8087c181101507 4,6-11
+api/src/domain/ticket.ts
+  s_3c37936220111e::t_7fab86536e5acf 9
+  s_3c37936220111e::t_35ff361d44896c 29-51
+  s_3c37936220111e::t_3c2c027b8a272d 1
+api/vitest.integration.config.mts
+  s_3c37936220111e::t_536de40b17c23b 5-7
+api/src/services/ticket-service.ts
+  s_3c37936220111e::t_0066a38c417fdf 2
+  s_3c37936220111e::t_d2823f12d3de78 62,64
+  s_3c37936220111e::t_124e5f41b69997 8
+  s_3c37936220111e::t_1a4bb8b8722bef 3
+web/src/config/env.ts
+  s_3c37936220111e::t_1d296987840123 1
+api/src/http/routes/tickets.ts
+  s_3c37936220111e::t_5de6aa7a442dbd 3,5
+  s_3c37936220111e::t_a02373b2a5cac8 104-105
+  s_3c37936220111e::t_5a8f673a439d0a 6,11,27
+  s_3c37936220111e::t_79a391477ff0b0 43
+  s_3c37936220111e::t_05018110234095 96
+api/src/services/attachment-service.ts
+  s_3c37936220111e::t_5328fb04af9b17 8,10
+  s_3c37936220111e::t_df47a3d0e3e145 62
+  s_3c37936220111e::t_ad883b31ced742 4,15-21,28
+api/src/types/express.d.ts
+  s_3c37936220111e::t_396561daba48f3 1-11
+api/src/http/routes/attachments.ts
+  s_3c37936220111e::t_76c93fa942a9c5 4
+api/src/services/suggestion-service.ts
+  s_3c37936220111e::t_256f1704b5cfbd 1-22
+api/src/repositories/attachment-repository.ts
+  s_3c37936220111e::t_87d49298dba4be 18
+  s_3c37936220111e::t_877483da1e091b 4
+api/src/repositories/reply-repository.ts
+  s_3c37936220111e::t_2251711cba4a9d 8
+  s_3c37936220111e::t_59f7390f44d7d5 2,5
+web/src/pages/LoginPage.tsx
+  s_3c37936220111e::t_cd15615a715899 17-18
+scripts/up.sh
+  s_14c1d5c0c4ff3d::t_915f030149d235 84-88
+  s_14c1d5c0c4ff3d::t_bcdbd9602ceb3e 21-31
+web/src/api/tickets.ts
+  s_3c37936220111e::t_fd490487bcf798 3
+  s_3c37936220111e::t_bab867818c1251 80
+  s_3c37936220111e::t_fc69a4a262a295 2
+api/src/integrations/ai-client.ts
+  s_3c37936220111e::t_a887ef98e9b449 3
+  s_3c37936220111e::t_02e7cbeb8560e7 77,84
+  s_3c37936220111e::t_e5831f628f386c 52
+web/src/pages/NewTicketPage.tsx
+  s_3c37936220111e::t_70bc6d11751fa5 19-20
+web/src/api/client.ts
+  s_3c37936220111e::t_8dc7dc6a5d1982 3
+  s_3c37936220111e::t_614cb1004ccfe7 1
+api/src/http/errors.ts
+  s_3c37936220111e::t_9c9d9586e7d912 3
+  s_3c37936220111e::t_6296e1df769043 2,5
+  s_3c37936220111e::t_9af1222b330dfc 28
+  s_3c37936220111e::t_5aac7963b23779 7,17,21-23,25
+api/src/services/attachment-service.test.ts
+  s_3c37936220111e::t_08463ae27aea22 4-5,30-31,35-37,41-43,47-48
+  s_3c37936220111e::t_4d437120b0fefd 6,8,10,19-20
+api/src/main.ts
+  s_3c37936220111e::t_3493bdb030bf81 2,4
+api/src/repositories/stats-repository.ts
+  s_3c37936220111e::t_24bd084d3c67e3 1-20
+api/src/http/middlewares/auth.ts
+  s_3c37936220111e::t_3492fab6b9ca96 4,18-19,21,28
+  s_3c37936220111e::t_3f6c1f94baa14f 3,6
+api/src/jobs/triage-worker.ts
+  s_3c37936220111e::t_223c47d20c3965 26-27
+  s_3c37936220111e::t_8186f5053de859 3,6,9
+api/src/http/routes/auth.ts
+  s_3c37936220111e::t_983e4d587148e5 4-5
+  s_3c37936220111e::t_4c54a5ab976bf1 47
+api/src/utils/format.ts
+  s_3c37936220111e::t_46720b699e9c53 1-3
+api/src/services/stats-service.ts
+  s_3c37936220111e::t_2ea66b14997561 1-26
+api/src/utils/logger.ts
+  s_3c37936220111e::t_bb4f0fe5c23ce4 1-3
+scripts/hooks/pre-commit
+  s_14c1d5c0c4ff3d::t_e2a0a05c6c5d6e 1-22
+api/src/http/routes/stats.ts
+  s_3c37936220111e::t_8908a2aa13fe7a 3,9
+web/src/pages/TicketDetailPage.tsx
+  s_3c37936220111e::t_c894c867db3ff3 56-57,74-75
+  s_3c37936220111e::t_a6c32688fdcfd5 18
+  s_3c37936220111e::t_88abe34c81314f 16
+  s_3c37936220111e::t_ce72409f2f780a 90
+api/src/services/notification-service.ts
+  s_3c37936220111e::t_d22bba78709d22 1
+api/src/repositories/user-repository.ts
+  s_3c37936220111e::t_8df782ef9d31c9 17
+web/src/pages/RegisterPage.tsx
+  s_3c37936220111e::t_d90d9c18c06815 19-20
+web/src/domain/ticket.ts
+  s_3c37936220111e::t_920236f1c6532a 1-7
+api/src/services/ticket-service.test.ts
+  s_3c37936220111e::t_961e3567debe0f 2-3
+  s_3c37936220111e::t_ea4de244eccfb0 4
+  s_3c37936220111e::t_bc0de6d712ab20 5
+  s_3c37936220111e::t_fa922fc59799b5 81
+  s_3c37936220111e::t_7fa294e9097def 58,60-68
+api/src/composition.ts
+  s_3c37936220111e::t_b5a56f3576a7b8 1-19
+api/src/services/auth-service.test.ts
+  s_3c37936220111e::t_7d8c6886622240 2,7,17-25
+api/src/domain/http-error.ts
+  s_3c37936220111e::t_ad580df19ba371 1-9
+api/src/http/routes/health.ts
+  s_3c37936220111e::t_97568c96855dcb 2,8
+  s_3c37936220111e::t_13bde2c3c407a1 10
+api/src/services/health-service.ts
+  s_3c37936220111e::t_1bc8a5f7231de3 1,3-5,12-13
+  s_3c37936220111e::t_a111b2042f0f81 2,6-11
+api/src/repositories/ticket-repository.ts
+  s_3c37936220111e::t_bc78c38d3042fa 19
+  s_3c37936220111e::t_b794f0248d050e 42
+  s_3c37936220111e::t_dbb01de3b8c579 2,14
+PLANO.md
+  s_3c37936220111e::t_4ea8a6d01a2440 139
+  s_3c37936220111e::t_b2f9bb27e31431 153
+  s_3c37936220111e::t_a5a4f9f2c7dd59 156
+  s_3c37936220111e::t_8680e825979cec 162
+  s_3c37936220111e::t_37e9a784dbd3d4 141
+  s_3c37936220111e::t_713ec601d2acb2 140
+  s_3c37936220111e::t_9a2eef900ef7d8 165
+  s_3c37936220111e::t_e71d03e20745bd 133
+  s_14c1d5c0c4ff3d::t_d1ab9148a7fac9 180
+  s_3c37936220111e::t_785ff24677985d 134
+  s_3c37936220111e::t_a3318b31047982 172
+  s_3c37936220111e::t_3a1c65c5fe9a42 168-169
+  s_14c1d5c0c4ff3d::t_12da27f354bd5e 179
+  s_3c37936220111e::t_8b79be5f9555fb 145-149
+  s_3c37936220111e::t_73fae4a9dc8432 142
+  s_3c37936220111e::t_d9d49d30003f36 135
+  s_3c37936220111e::t_a623e8e9136897 161
+  s_3c37936220111e::t_8bed72a8821de0 173
+  s_3c37936220111e::t_5de6ea7cf06df6 160
+  s_3c37936220111e::t_e406f135acbe68 136
+  s_3c37936220111e::t_5c797d37117145 159
+  s_3c37936220111e::t_2269eadff5e6f0 152
+web/eslint.config.mjs
+  s_3c37936220111e::t_bb7fa6bd3fb96e 59
+web/package-lock.json
+  s_3c37936220111e::t_39912d3f564f9c 1687,2493
+api/.env.example
+  s_3c37936220111e::t_4ec7ce32842331 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7343d83d1f3925db3a162dce2366d5d7fc72491b",
+  "prompts": {},
+  "sessions": {
+    "s_14c1d5c0c4ff3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "571baa88-7230-49e4-a479-1dcb67759635",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_3c37936220111e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03e5e28e-10df-4dad-86f6-717a900f2d8b",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
