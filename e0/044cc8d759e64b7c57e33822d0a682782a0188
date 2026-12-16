@@ -1,0 +1,24 @@
+scripts/lib/free-port.mjs
+  s_49e698313da62b::t_54e2c0fab265e9 30-34,37
+  s_49e698313da62b::t_049ebd76e3d756 13-15
+  s_49e698313da62b::t_c2aa509c957260 58,65,67
+scripts/up.sh
+  s_49e698313da62b::t_0506da602a8260 106-110
+  s_49e698313da62b::t_ac78fab8f89c29 171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0044cc8d759e64b7c57e33822d0a682782a0188",
+  "prompts": {},
+  "sessions": {
+    "s_49e698313da62b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15037dac-c573-4ebd-8b3b-1e9f1c47d35c",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
