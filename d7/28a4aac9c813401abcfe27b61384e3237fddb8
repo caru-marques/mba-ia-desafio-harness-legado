@@ -1,0 +1,19 @@
+PLANO.md
+  s_d4bcc06d7d2cef::t_6cbe3b899fc43a 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d728a4aac9c813401abcfe27b61384e3237fddb8",
+  "prompts": {},
+  "sessions": {
+    "s_d4bcc06d7d2cef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "027df350-634d-443d-9770-d091f94785dd",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
