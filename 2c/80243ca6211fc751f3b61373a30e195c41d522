@@ -1,0 +1,31 @@
+scripts/regras-proprias/g11-console-log.ts.modelo
+  s_d4bcc06d7d2cef::t_d3ff1e7db79038 1-10
+PLANO.md
+  s_d4bcc06d7d2cef::t_88dcb436cef636 20-21
+  s_d4bcc06d7d2cef::t_a8d32f86d848c3 122-126
+  s_d4bcc06d7d2cef::t_05b13f6b91176a 164-167,171
+scripts/gates.mjs
+  s_d4bcc06d7d2cef::t_d9169439fc0465 24-25,28
+  s_d4bcc06d7d2cef::t_f68905ccf08d61 417-442
+  s_d4bcc06d7d2cef::t_c6cd8d419b3f9c 454-455
+scripts/regras-proprias/g12-prisma-client.ts.modelo
+  s_d4bcc06d7d2cef::t_edff0f2d4ac767 1-14
+README.md
+  s_d4bcc06d7d2cef::t_2686e2f2e46457 100-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c80243ca6211fc751f3b61373a30e195c41d522",
+  "prompts": {},
+  "sessions": {
+    "s_d4bcc06d7d2cef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "027df350-634d-443d-9770-d091f94785dd",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
