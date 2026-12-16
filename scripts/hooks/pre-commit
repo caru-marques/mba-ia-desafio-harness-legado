@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# scripts/hooks/pre-commit — gancho de commit do Balcão.
+#
+# Roda os gates rápidos (G1 = tipo via tsc, G2 = lint via ESLint) e bloqueia o
+# commit se qualquer um falhar. É instalado em .git/hooks/pre-commit pelo
+# scripts/up.sh (com `chmod +x`), então não precisa de passo extra.
+
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+echo "▶ rodando gates rápidos (G1 tipo + G2 lint) antes do commit..." >&2
+
+if ! bash "$ROOT/scripts/gates.sh" --quick; then
+  echo >&2
+  echo "✗ gates falharam — commit bloqueado." >&2
+  echo "  Corrija as violações acima. Para contornar em último caso: git commit --no-verify" >&2
+  exit 1
+fi
+
+echo "✔ gates rápidos ok." >&2
+exit 0

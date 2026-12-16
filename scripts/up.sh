@@ -18,6 +18,17 @@ PID_DIR="$ROOT/.balcao/pids"
 log()  { printf '%s\n' "$*" >&2; }
 die()  { printf 'erro: %s\n' "$*" >&2; exit 1; }
 
+install_hook() {
+  local hook_src="$ROOT/scripts/hooks/pre-commit"
+  local hook_dst="$ROOT/.git/hooks/pre-commit"
+  # Só age em repositório git e quando o hook (Fase 4) existir.
+  [ -d "$ROOT/.git/hooks" ] || return 0
+  [ -f "$hook_src" ] || return 0
+  cp "$hook_src" "$hook_dst"
+  chmod +x "$hook_dst"
+  log "hook pre-commit instalado em .git/hooks/pre-commit."
+}
+
 print_summary() {
   local db_container
   db_container="$($COMPOSE --project-name "$PROJECT_NAME" ps --format '{{.Name}}' db 2>/dev/null | head -1)"
@@ -69,6 +80,11 @@ wait_http() {
   done
   return 1
 }
+
+# ---- Hook (Fase 4) ----------------------------------------------------------------
+# (Re)instala o gancho em toda execução — inclusive no caminho de idempotência —
+# para garantir que toda cópia fique protegida sem passo extra.
+install_hook
 
 # ---- Idempotência ------------------------------------------------------------
 if [ -f "$ROOT/.balcao/state.env" ]; then
@@ -183,13 +199,5 @@ wait_http "http://localhost:$API_PORT/api/health" 30 \
   || die "a API não respondeu em /api/health (veja $LOG_DIR/api.log)."
 wait_http "http://localhost:$WEB_PORT" 30 \
   || log "AVISO: o front não respondeu em 30s (veja $LOG_DIR/web.log)."
-
-# ---- Hook (Fase 4) -----------------------------------------------------------------
-# Só instala quando o hook existir; a Fase 4 cria scripts/hooks/pre-commit.
-if [ -f "$ROOT/scripts/hooks/pre-commit" ]; then
-  cp "$ROOT/scripts/hooks/pre-commit" "$ROOT/.git/hooks/pre-commit"
-  chmod +x "$ROOT/.git/hooks/pre-commit"
-  log "hook pre-commit instalado."
-fi
 
 print_summary

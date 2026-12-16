@@ -130,54 +130,54 @@
 ## Fase 3 — Refatorar o código para os gates passarem (sem mudar comportamento)
 
 ### 3.1 G5 — centralizar configuração
-- [ ] Expandir `api/src/config/env.ts` (zod): `DATABASE_URL`, `NODE_ENV`, `PORT` (default 4000), `JWT_SECRET`, `AI_MODE` (default `fake`), `OPENAI_API_KEY`, `UPLOAD_DIR`, `TRIAGE_INTERVAL_MS`
-- [ ] Criar `web/src/config/env.ts` exportando `API_URL`
-- [ ] Atualizar todos os pontos de `process.env`/`import.meta.env` para usar `config` (main, auth middleware, ai-client, attachment-service, triage-worker, client.ts, tickets.ts, TicketDetailPage)
-- [ ] Atualizar `api/.env.example` (com autorização)
+- [x] Expandir `api/src/config/env.ts` (zod): `DATABASE_URL`, `NODE_ENV`, `PORT` (default 4000), `JWT_SECRET`, `AI_MODE` (default `fake`), `OPENAI_API_KEY`, `UPLOAD_DIR`, `TRIAGE_INTERVAL_MS`
+- [x] Criar `web/src/config/env.ts` exportando `API_URL`
+- [x] Atualizar todos os pontos de `process.env`/`import.meta.env` para usar `config` (main, auth middleware, ai-client, attachment-service, triage-worker, client.ts, tickets.ts, TicketDetailPage)
+- [x] Atualizar `api/.env.example` (com autorização)
 
 ### 3.2 G6 — tirar `express`/`http` dos services
-- [ ] Mover `HttpError` para `api/src/domain/http-error.ts`; `http/errors.ts` re-exporta
-- [ ] `attachment-service`: assinatura `upload(user, file, ticketId)` sem `Request`; tipar `UploadedFile`
-- [ ] Atualizar imports dos services para `domain/http-error`
-- [ ] Atualizar `attachment-service.test.ts` e `ticket-service.test.ts` (imports + assinatura)
+- [x] Mover `HttpError` para `api/src/domain/http-error.ts`; `http/errors.ts` re-exporta
+- [x] `attachment-service`: assinatura `upload(user, file, ticketId)` sem `Request`; tipar `UploadedFile`
+- [x] Atualizar imports dos services para `domain/http-error`
+- [x] Atualizar `attachment-service.test.ts` e `ticket-service.test.ts` (imports + assinatura)
 
 ### 3.3 G4 + G7 — composition root
-- [ ] Criar `api/src/composition.ts` (wiring repositories → services)
-- [ ] Criar `stats-service` (+ repository de stats) e `health-service`
-- [ ] Criar `suggestion-service` (usa `suggestReply` de `integrations/ai-client`; remove `openai` e `userRepository` da rota)
-- [ ] Rotas `tickets`, `attachments`, `auth`, `health`, `stats` passam a importar só services/integrations
-- [ ] Manter o formato exato das respostas (contrato da caixa-preta)
+- [x] Criar `api/src/composition.ts` (wiring repositories → services)
+- [x] Criar `stats-service` (+ repository de stats) e `health-service`
+- [x] Criar `suggestion-service` (usa `suggestReply` de `integrations/ai-client`; remove `openai` e `userRepository` da rota)
+- [x] Rotas `tickets`, `attachments`, `auth`, `health`, `stats` passam a importar só services/integrations
+- [x] Manter o formato exato das respostas (contrato da caixa-preta)
 
 ### 3.4 G8 — desacoplar front da API
-- [ ] Criar tipos de domínio duplicados em `web/src/domain/ticket.ts`
-- [ ] Atualizar `web/src/api/tickets.ts` e `pages/TicketDetailPage.tsx` para importar de lá
+- [x] Criar tipos de domínio duplicados em `web/src/domain/ticket.ts`
+- [x] Atualizar `web/src/api/tickets.ts` e `pages/TicketDetailPage.tsx` para importar de lá
 
 ### 3.5 G9 — quebrar o ciclo
-- [ ] Mover `formatTicketRef` para `api/src/utils/format.ts`; atualizar `notification-service` e o teste
+- [x] Mover `formatTicketRef` para `api/src/utils/format.ts`; atualizar `notification-service` e o teste
 
 ### 3.6 G10 — remover mortos
-- [ ] Apagar `api/src/utils/legacy-sla.ts`
-- [ ] Remover `calculateSlaDeadline`, `SLA_HOURS` (e des-exportar `PAGE_SIZE`), exports não usados apontados pelo knip
-- [ ] Remover deps sem uso `lodash` (api) e `axios` (web)
-- [ ] Revisar/remover qualquer outro export sem uso que o knip acusar
+- [x] Apagar `api/src/utils/legacy-sla.ts`
+- [x] Remover `calculateSlaDeadline`, `SLA_HOURS` (e des-exportar `PAGE_SIZE`), exports não usados apontados pelo knip
+- [x] Remover deps sem uso `lodash` (api) e `axios` (web)
+- [x] Revisar/remover qualquer outro export sem uso que o knip acusar
 
 ### 3.7 G11 — tirar `console.log`/`console.error` da borda
-- [ ] Remover `console.log` de `api/src/http/errors.ts` (linha 33) e `api/src/http/routes/health.ts` (linha 11); o diagnóstico vai para fora da camada http (a G12 já nasce limpa)
+- [x] Remover `console.log` de `api/src/http/errors.ts` (linha 33) e `api/src/http/routes/health.ts` (linha 11); o diagnóstico vai para fora da camada http (a G12 já nasce limpa)
 
 ### 3.8 G2/G1 — limpar `any` e tipos
-- [ ] Tipar `asyncHandler`, `errorHandler`, `req.user` (declaration merging do Express), serializers `toTicketJson`/`toReplyJson`, `serializeUser`, `catch (err: any)` → `unknown`
-- [ ] Corrigir erros de tipo até `tsc --noEmit` passar em api e web
+- [x] Tipar `asyncHandler`, `errorHandler`, `req.user` (declaration merging do Express), serializers `toTicketJson`/`toReplyJson`, `serializeUser`, `catch (err: any)` → `unknown`
+- [x] Corrigir erros de tipo até `tsc --noEmit` passar em api e web
 
 ### 3.9 Validação de não-regressão
-- [ ] `npm test` (unitários) verde
-- [ ] Subir e rodar a **suíte caixa-preta** do repo base contra a cópia (`blackbox/`), sem chave de IA
+- [x] `npm test` (unitários) verde
+- [x] Subir e rodar a **suíte caixa-preta** do repo base contra a cópia (`blackbox/`), sem chave de IA
 
 ---
 
 ## Fase 4 — Hook de Git (Requisito 2, final)
 
-- [ ] Criar `scripts/hooks/pre-commit` que roda `bash scripts/gates.sh --quick` e bloqueia em falha
-- [ ] Fazer `up.sh` instalá-lo (`cp` para `.git/hooks/pre-commit` + `chmod +x`)
+- [x] Criar `scripts/hooks/pre-commit` que roda `bash scripts/gates.sh --quick` e bloqueia em falha
+- [x] Fazer `up.sh` instalá-lo (`cp` para `.git/hooks/pre-commit` + `chmod +x`)
 - [ ] Testar em clone novo: commit com erro de tipo → bloqueado; commit com variável sem uso → bloqueado
 - [ ] Conferir que a config do hook mostra que roda **tipo e lint**
 
