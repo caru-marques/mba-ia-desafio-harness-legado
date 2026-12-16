@@ -202,12 +202,12 @@
 
 ## Fase 7 — Validação final (fluxo completo do avaliador)
 
-- [ ] Reproduzir os **passos 1–11** do "Fluxo do avaliador" um a um
-- [ ] `bash kit-gates/verificar.sh . "bash scripts/gates.sh"` → saída 0 (todas `barrada`)
-- [ ] Aplicar os exemplos das regras próprias e conferir que falham
-- [ ] `git grep -nE "eslint-disable|@ts-ignore|@ts-expect-error|@ts-nocheck" -- api/src web/src` → nada
-- [ ] `wc -l AGENTS.md` ≤ 60
-- [ ] `ls -d api/src/config api/src/domain api/src/http api/src/services api/src/repositories api/src/integrations api/src/main.ts api/src/jobs/triage-worker.ts web/src web/src/main.tsx` → tudo presente
+- [x] Reproduzir os **passos 1–11** do "Fluxo do avaliador" um a um
+- [x] `bash kit-gates/verificar.sh . "bash scripts/gates.sh"` → saída 0 (todas `barrada`)
+- [x] Aplicar os exemplos das regras próprias e conferir que falham
+- [x] `git grep -nE "eslint-disable|@ts-ignore|@ts-expect-error|@ts-nocheck" -- api/src web/src` → nada
+- [x] `wc -l AGENTS.md` ≤ 60
+- [x] `ls -d api/src/config api/src/domain api/src/http api/src/services api/src/repositories api/src/integrations api/src/main.ts api/src/jobs/triage-worker.ts web/src web/src/main.tsx` → tudo presente
 - [ ] Commit final na `main` do fork público (mensagem curta + atribuição `Co-Authored-By: Claude Code <noreply@anthropic.com>`)
 
 ---
