@@ -80,40 +80,40 @@
 - [x] Testar `up` **duas vezes seguidas** (sem derrubar) → sem erro e sem duplicar seed
 
 ### 1.6 Validação do Requisito 1
-- [ ] Clone limpo em pasta nova → `up` sobe tudo e informa endereços
-- [ ] `up` de novo sem derrubar → termina sem erro
-- [ ] Duas worktrees (`copia-a`/`copia-b`) → portas/banco/anexos diferentes; login nas duas; chamado numa não aparece na outra; triagem independente
-- [ ] Anexo `.txt` aparece só na pasta de anexos da cópia que o criou
-- [ ] `down` da `copia-b` não afeta a `copia-a`; subir `copia-b` de novo funciona
+- [x] Clone limpo em pasta nova → `up` sobe tudo e informa endereços
+- [x] `up` de novo sem derrubar → termina sem erro
+- [x] Duas worktrees (`copia-a`/`copia-b`) → portas/banco/anexos diferentes; login nas duas; chamado numa não aparece na outra; triagem independente
+- [x] Anexo `.txt` aparece só na pasta de anexos da cópia que o criou
+- [x] `down` da `copia-b` não afeta a `copia-a`; subir `copia-b` de novo funciona
 
 ---
 
 ## Fase 2 — Gates (Requisito 2)
 
 ### 2.1 Infraestrutura
-- [ ] Adicionar devDeps: `eslint`, `@eslint/js`, `typescript-eslint`, `knip` (autorizado pelo enunciado — "ferramentas de dev à vontade")
-- [ ] Criar `api/eslint.config.mjs` e `web/eslint.config.mjs`: `no-unused-vars` e `no-explicit-any` como **error** + `--max-warnings 0`; reconhecer globals do Vitest em `*.test.ts`
-- [ ] Adicionar scripts `typecheck` (`tsc --noEmit`) em `api/` e `web/`
-- [ ] Criar `knip.json` (entry points, testes, ignorar `kit-gates/`, restrito a `api/src` e `web/src`)
+- [x] Adicionar devDeps: `eslint`, `@eslint/js`, `typescript-eslint`, `knip` (autorizado pelo enunciado — "ferramentas de dev à vontade")
+- [x] Criar `api/eslint.config.mjs` e `web/eslint.config.mjs`: `no-unused-vars` e `no-explicit-any` como **error** + `--max-warnings 0`; reconhecer globals do Vitest em `*.test.ts`
+- [x] Adicionar scripts `typecheck` (`tsc --noEmit`) em `api/` e `web/`
+- [x] Criar `knip.json` (entry points, testes, ignorar `kit-gates/`, restrito a `api/src` e `web/src`)
 
 ### 2.2 Orquestrador `scripts/gates.mjs`
-- [ ] Rodar **todas** as verificações e só sair no fim (nunca parar na primeira falha)
-- [ ] Normalizar saídas para `G<ID> <caminho-relativo>` (e `G10 <arquivo> <dependencia>` para dep sem uso)
-- [ ] Exit code ≠ 0 se qualquer regra falhar
-- [ ] Suportar flag `--quick` (só G1+G2) para o hook
-- [ ] `scripts/gates.sh` como wrapper (`node scripts/gates.mjs "$@"`)
+- [x] Rodar **todas** as verificações e só sair no fim (nunca parar na primeira falha)
+- [x] Normalizar saídas para `G<ID> <caminho-relativo>` (e `G10 <arquivo> <dependencia>` para dep sem uso)
+- [x] Exit code ≠ 0 se qualquer regra falhar
+- [x] Suportar flag `--quick` (só G1+G2) para o hook
+- [x] `scripts/gates.sh` como wrapper (`node scripts/gates.mjs "$@"`)
 
 ### 2.3 Implementar cada regra (G1–G10)
-- [ ] **G1** — `tsc --noEmit` em api e web
-- [ ] **G2** — `eslint --max-warnings 0` em api e web (pega variável/import sem uso e `any`)
-- [ ] **G3** — `vitest run` (unitários `api/src/**/*.test.ts`)
-- [ ] **G4** — script: nenhum import de `@prisma/client` nem `*/repositories/*` em `api/src/http/**`
-- [ ] **G5** — script: `process.env` só em `api/src/config/**`; `import.meta.env` só em `web/src/config/**`
-- [ ] **G6** — script: `api/src/services/**` não importa `express`, `multer` nem `*/http/*` (inclusive `import type`)
-- [ ] **G7** — script: `openai` só em `api/src/integrations/**`
-- [ ] **G8** — script: `web/**` não importa de `api/**` (inclusive `import type`)
-- [ ] **G9** — script: detecção de ciclo por grafo de imports em `api/src` e `web/src`
-- [ ] **G10** — `knip`: arquivo sem uso, export sem uso (inclusive tipo), dependência sem uso
+- [x] **G1** — `tsc --noEmit` em api e web
+- [x] **G2** — `eslint --max-warnings 0` em api e web (pega variável/import sem uso e `any`)
+- [x] **G3** — `vitest run` (unitários `api/src/**/*.test.ts`)
+- [x] **G4** — script: nenhum import de `@prisma/client` nem `*/repositories/*` em `api/src/http/**`
+- [x] **G5** — script: `process.env` só em `api/src/config/**`; `import.meta.env` só em `web/src/config/**`
+- [x] **G6** — script: `api/src/services/**` não importa `express`, `multer` nem `*/http/*` (inclusive `import type`)
+- [x] **G7** — script: `openai` só em `api/src/integrations/**`
+- [x] **G8** — script: `web/**` não importa de `api/**` (inclusive `import type`)
+- [x] **G9** — script: detecção de ciclo por grafo de imports em `api/src` e `web/src`
+- [x] **G10** — `knip`: arquivo sem uso, export sem uso (inclusive tipo), dependência sem uso
 - [ ] Rodar `bash kit-gates/verificar.sh . "bash scripts/gates.sh"` e corrigir até **todas `barrada`**
 
 ### 2.4 Regras próprias (≥2)
