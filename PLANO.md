@@ -114,7 +114,7 @@
 - [x] **G8** — script: `web/**` não importa de `api/**` (inclusive `import type`)
 - [x] **G9** — script: detecção de ciclo por grafo de imports em `api/src` e `web/src`
 - [x] **G10** — `knip`: arquivo sem uso, export sem uso (inclusive tipo), dependência sem uso
-- [ ] Rodar `bash kit-gates/verificar.sh . "bash scripts/gates.sh"` e corrigir até **todas `barrada`**
+- [x] Rodar `bash kit-gates/verificar.sh . "bash scripts/gates.sh"` e corrigir até **todas `barrada`**
 
 ### 2.4 Regras próprias (≥2)
 - [ ] **G11** — "Nenhum `console.log`/`console.error` em `api/src/http/`" (log é borda, não handler)
