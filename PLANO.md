@@ -178,25 +178,25 @@
 
 - [x] Criar `scripts/hooks/pre-commit` que roda `bash scripts/gates.sh --quick` e bloqueia em falha
 - [x] Fazer `up.sh` instalá-lo (`cp` para `.git/hooks/pre-commit` + `chmod +x`)
-- [ ] Testar em clone novo: commit com erro de tipo → bloqueado; commit com variável sem uso → bloqueado
-- [ ] Conferir que a config do hook mostra que roda **tipo e lint**
+- [x] Testar em clone novo: commit com erro de tipo → bloqueado; commit com variável sem uso → bloqueado
+- [x] Conferir que a config do hook mostra que roda **tipo e lint**
 
 ---
 
 ## Fase 5 — Documentação (Requisito 3)
 
-- [ ] Escrever `AGENTS.md` (≤60 linhas): como subir/derrubar/gates, contas da seed, regras de camada, onde está o detalhe
-- [ ] Reescrever `CLAUDE.md` para **apontar para o `AGENTS.md`** (sai de cena a versão atual)
-- [ ] Validar que **todo comando e caminho** citado no `AGENTS.md` existe e funciona
-- [ ] Reescrever `README.md` para humanos com as seções do **Entregável**: como rodar (pré-requisitos, subir/derrubar/gates, o que a subida informa), contas da seed, gates (G1–G10 + regras próprias, ferramenta de cada uma, como aplicar os exemplos), decisões (isolamento, correções de violações, mudanças na doc) e link do registro de incidentes
+- [x] Escrever `AGENTS.md` (≤60 linhas): como subir/derrubar/gates, contas da seed, regras de camada, onde está o detalhe
+- [x] Reescrever `CLAUDE.md` para **apontar para o `AGENTS.md`** (sai de cena a versão atual)
+- [x] Validar que **todo comando e caminho** citado no `AGENTS.md` existe e funciona
+- [x] Reescrever `README.md` para humanos com as seções do **Entregável**: como rodar (pré-requisitos, subir/derrubar/gates, o que a subida informa), contas da seed, gates (G1–G10 + regras próprias, ferramenta de cada uma, como aplicar os exemplos), decisões (isolamento, correções de violações, mudanças na doc) e link do registro de incidentes
 
 ---
 
 ## Fase 6 — Registro de incidentes (Requisito 4)
 
-- [ ] Criar `docs/incidentes.md`
-- [ ] Registrar **≥3 erros reais de agentes** usados no trabalho, cada um com: o que aconteceu, qual mudança no harness (gate/hook/script/doc) impede a repetição, e o **hash do commit** dessa mudança
-- [ ] Garantir que cada hash aponta para commit que mexe no harness (`git show --stat <hash>`)
+- [x] Criar `docs/incidentes.md`
+- [x] Registrar **≥3 erros reais de agentes** usados no trabalho, cada um com: o que aconteceu, qual mudança no harness (gate/hook/script/doc) impede a repetição, e o **hash do commit** dessa mudança
+- [x] Garantir que cada hash aponta para commit que mexe no harness (`git show --stat <hash>`)
 
 ---
 

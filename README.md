@@ -9,49 +9,33 @@ Central de chamados. Clientes abrem chamados, uma IA faz a triagem (categoria e 
 ## Pré-requisitos
 
 - Node.js 22 ou superior
-- Docker com `docker compose`
+- Docker (com o plugin `docker compose` ou o binário standalone `docker-compose`)
 
-## Como subir
+## Como rodar
 
-Siga os passos na ordem. Cada parte roda em um terminal separado.
-
-**1.** Na raiz do projeto, suba o banco (Postgres 16 na porta 5432, banco `balcao`, usuário e senha `balcao`):
+A subida é um comando só, a partir da raiz:
 
 ```bash
-docker compose up -d
+bash scripts/up.sh     # sobe tudo: Postgres, API, worker e front
+bash scripts/down.sh   # derruba tudo desta cópia (preserva logs e anexos)
 ```
 
-**2.** Instale as dependências da API e crie o `.env`:
+O `up.sh` é **idempotente**: rodar de novo sem derrubar só imprime os endereços e termina. Ele não exige portas fixas nem `docker compose up -d` manual — aloca portas livres, um banco e uma pasta de anexos **próprios desta cópia** e sobe os três processos em background.
 
-```bash
-cd api && npm install && cp .env.example .env
+Ao terminar, o `up.sh` informa (na saída padrão):
+
+```
+=== Balcão no ar (cópia <id>) ===
+API:        http://localhost:<porta-da-api>
+Front:      http://localhost:<porta-do-front>
+Banco:      postgresql://balcao:balcao@localhost:<porta-do-banco>/<nome-do-banco>
+Container:  <nome-do-container-postgres>
+Anexos:     <pasta-de-anexos>
+Logs:       <pasta-de-logs>
+Derrubar:   bash scripts/down.sh
 ```
 
-**3.** Ainda dentro de `api/`, rode as migrations e a seed:
-
-```bash
-npx prisma migrate deploy && npm run seed
-```
-
-**4.** Ainda dentro de `api/`, suba a API (porta 4000):
-
-```bash
-npm run dev
-```
-
-**5.** Em outro terminal, a partir da raiz, suba o worker de triagem:
-
-```bash
-cd api && npm run worker
-```
-
-**6.** Em outro terminal, a partir da raiz, suba o front (porta 5173):
-
-```bash
-cd web && npm install && npm run dev
-```
-
-Abra http://localhost:5173.
+Abra a URL do **Front** para usar o sistema. O `up.sh` também instala o hook de commit (gates rápidos) em `.git/hooks/`, sem passo extra.
 
 ## Contas da seed
 
@@ -60,43 +44,6 @@ Abra http://localhost:5173.
 | admin | `admin@balcao.dev` | `Admin@123` |
 | atendente | `agente@balcao.dev` | `Agente@123` |
 | cliente | `cliente@balcao.dev` | `Cliente@123` |
-
-## IA
-
-Por padrão a API usa o modo fake (`AI_MODE=fake` no `.env`), que classifica os chamados por palavras-chave e não precisa de chave nenhuma. Para usar a OpenAI, coloque `AI_MODE=openai` e preencha `OPENAI_API_KEY`.
-
-## Testes
-
-**Unitários**, dentro de `api/` (não precisam de banco):
-
-```bash
-npm test
-```
-
-**Integração**, dentro de `api/`. Eles usam um banco separado, `balcao_test`, que precisa ser criado e migrado na mão antes da primeira vez. Com o banco do passo 1 no ar, a partir da raiz:
-
-```bash
-docker compose exec db psql -U balcao -c "CREATE DATABASE balcao_test"
-cd api
-DATABASE_URL=postgresql://balcao:balcao@localhost:5432/balcao_test npx prisma migrate deploy
-npm run test:integration
-```
-
-**Caixa-preta**, com a API e o worker no ar (passos 4 e 5), a partir da raiz:
-
-```bash
-cd blackbox && npm install && npm test
-```
-
-## Problemas comuns
-
-- **Porta 4000 ocupada**: tem outra API rodando. Descubra o processo com `lsof -i :4000` e mate com `kill -9 <pid>`.
-- **Porta 5173 ocupada**: o Vite não troca de porta sozinho. Mate o processo que está nela, do mesmo jeito.
-- **Porta 5432 ocupada**: provavelmente tem um Postgres instalado na máquina. Pare ele (`sudo service postgresql stop`) antes do passo 1.
-- **A seed falha com "Unique constraint failed"**: a seed já rodou nesse banco. Para começar do zero, rode `docker compose down -v` e volte ao passo 1.
-- **Chamado fica "Em triagem" para sempre**: o worker não está rodando. Veja o passo 5.
-- **Erro de CORS no navegador**: abra o front em `http://localhost:5173`, e não em `127.0.0.1`.
-- **Os anexos sumiram**: eles ficam em `/tmp/balcao/uploads`, que é apagado quando a máquina reinicia.
 
 ## Gates
 
@@ -126,7 +73,7 @@ Cada violação sai como uma linha `G<ID> <arquivo>` (e `G10 <arquivo> <dependen
 
 ### Regras próprias (G11 e G12)
 
-- **G11 — sem `console.log`/`console.error` em `api/src/http/`.** Log é borda, não handler: a camada HTTP devolve respostas e delega o resto; o diagnóstico fica na infraestrutura (logging/middlewares), não espalhado pelos handlers.
+- **G11 — sem `console.log`/`console.error` em `api/src/http/`.** Log é borda, não handler: a camada HTTP devolve respostas e delega o resto; o diagnóstico fica na infraestrutura, não espalhado pelos handlers.
 - **G12 — sem `new PrismaClient()` fora de `api/src/repositories/` e `api/src/jobs/`.** O acesso ao banco é responsabilidade da camada de repositórios (e do worker em `jobs/`). Instanciar o client fora desses lugares espalha a configuração de conexão e dificulta testes e a troca de fonte de dados.
 
 ### Aplicando os exemplos de violação
@@ -146,3 +93,71 @@ rm api/src/utils/prisma-exemplo.ts
 ```
 
 O arquivo de exemplo não é importado por ninguém, então o knip também o acusa como código morto (`G10`); isso é esperado — a linha que importa é a da regra própria.
+
+## Decisões
+
+### Isolamento das cópias
+
+O projeto foi pensado para vários agentes trabalharem ao mesmo tempo, cada um numa worktree. Para duas cópias não brigarem entre si:
+
+- Cada cópia deriva um **id** do caminho da pasta e guarda o estado em `.balcao/state.env` (`COPY_ID`, portas, banco, anexos, PIDs).
+- Portas livres são alocadas na hora (API, front e banco), sem depender de `4000`/`5173`/`5432`.
+- Cada cópia sobe o seu **Postgres próprio** (`docker compose --project-name balcao-<id>`) com banco `balcao_<id>` e volume isolado.
+- Os **anexos** ficam em `.balcao/uploads/`, separados por cópia; o front de cada cópia recebe a URL da sua API via `web/.env` (`VITE_API_URL`).
+- A **seed** ficou idempotente (upsert por e-mail + chamados só com a base vazia), então rodar de novo não duplica nem falha.
+
+### Correção das violações que já existiam
+
+O código de partida violava várias invariantes. Foram corrigidas **sem mudar o comportamento da API** (a suíte caixa-preta em `blackbox/` é o contrato):
+
+- **G5** — configuração centralizada em `api/src/config/env.ts` (zod) e `web/src/config/env.ts`, em vez de `process.env`/`import.meta.env` espalhados.
+- **G6** — `HttpError` movido para `api/src/domain/`; os services deixaram de importar `express`/`multer`/`http`.
+- **G4 + G7** — composition root (`api/src/composition.ts`) faz o wiring; rotas importam só services/integrations, e `openai` ficou restrito a `integrations/`.
+- **G8** — tipos de domínio duplicados em `web/src/domain/`, desacoplando o front da API.
+- **G9** — `formatTicketRef` movido para `api/src/utils/format.ts`, quebrando o ciclo entre services.
+- **G10** — removidos `legacy-sla.ts`, as deps sem uso (`lodash`, `axios`) e exports mortos.
+- **G11/G2** — `console.log` removido da camada `http/` e os `any` tipados até o `tsc --noEmit` passar.
+
+### Documentação para agentes
+
+- O `AGENTS.md` (índice, ≤60 linhas) é a porta de entrada dos agentes: subir/derrubar/gates, contas da seed e regras de camada, com progressive disclosure para o detalhe.
+- O `CLAUDE.md` deixou de ser um manual longo e agora **aponta para o `AGENTS.md`**.
+- O README (este arquivo) é a documentação para humanos.
+
+## Registro de incidentes
+
+Os erros reais de agentes durante o trabalho, e a mudança de harness que impede cada um de se repetir, estão em [docs/incidentes.md](docs/incidentes.md).
+
+## Testes
+
+**Unitários** (sem banco), dentro de `api/`:
+
+```bash
+cd api && npm test
+```
+
+**Integração** (banco separado `balcao_test`), dentro de `api/`. Primeiro crie e migre o banco de teste no Postgres da cópia e rode apontando para ele:
+
+```bash
+cd api
+DATABASE_URL_TEST=postgresql://balcao:balcao@localhost:<porta-do-banco>/balcao_test npx prisma migrate deploy
+DATABASE_URL_TEST=postgresql://balcao:balcao@localhost:<porta-do-banco>/balcao_test npm run test:integration
+```
+
+**Caixa-preta**, com a API e o worker no ar (o que o `up.sh` garante), a partir da raiz. A suíte usa `API_URL` (padrão `http://localhost:4000`):
+
+```bash
+API_URL=http://localhost:<porta-da-api> cd blackbox && npm test
+```
+
+## IA
+
+Por padrão a API usa o modo fake (`AI_MODE=fake`), que classifica os chamados por palavras-chave e não precisa de chave nenhuma. Para usar a OpenAI, coloque `AI_MODE=openai` e preencha `OPENAI_API_KEY` em `api/.env` (e reinicie a API).
+
+## Problemas comuns
+
+- **Chamado parado em "Em triagem"**: o worker caiu. Veja `.balcao/logs/worker.log`; derrube e suba de novo (`bash scripts/down.sh` e `bash scripts/up.sh`).
+- **Front em branco**: limpe o `localStorage` do navegador e faça login de novo.
+- **Erro de CORS**: abra o front na URL informada pelo `up.sh`, não em `127.0.0.1`.
+- **"A API não responde" no `up.sh`**: há estado em `.balcao/state.env` mas a cópia não está saudável. Rode `bash scripts/down.sh` e suba de novo.
+- **Seed**: é idempotente, então rodar de novo não duplica nem falha. Para zerar tudo, `bash scripts/down.sh` (remove o banco e o volume da cópia) e suba de novo.
