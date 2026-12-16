@@ -1,0 +1,53 @@
+docs/incidentes.md
+  s_51b505af684853::t_6664a95610e3f9 12-35
+  s_51b505af684853::t_1de81767c1678b 1-11
+CLAUDE.md
+  s_d80e6f71a50271::t_d3342530597e4d 3,5,7,9-13
+PLANO.md
+  s_d80e6f71a50271::t_294cfd1c9edd4e 188
+  s_51b505af684853::t_f7c5d9d9705bfc 198
+  s_d80e6f71a50271::t_941f97aed3e6fc 189
+  s_14c1d5c0c4ff3d::t_abb29db15f04cf 181
+  s_d80e6f71a50271::t_0dd40c00b4ec8b 190
+  s_14c1d5c0c4ff3d::t_0e55a5b925e0d2 182
+  s_51b505af684853::t_f54449528320fb 199
+  s_d80e6f71a50271::t_97614605c0b194 191
+  s_51b505af684853::t_2554b7522a6089 197
+README.md
+  s_d80e6f71a50271::t_d72e4e42c31b07 12,14,16,19-20,23,25,28-35,38,76,96-163
+AGENTS.md
+  s_d80e6f71a50271::t_d7f6e29393fafa 37-38,40-41
+  s_d80e6f71a50271::t_f3d50e8b161e6b 1-36,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4d654ee2ec7e94b3cfdc89a9946e5902d036957",
+  "prompts": {},
+  "sessions": {
+    "s_14c1d5c0c4ff3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "571baa88-7230-49e4-a479-1dcb67759635",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_51b505af684853": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5069fa6d-c724-4b6c-b9f8-acb855c62070",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_d80e6f71a50271": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8da3eabc-99e2-4e33-874b-df3c470fea0d",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
