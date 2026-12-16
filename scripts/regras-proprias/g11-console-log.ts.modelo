@@ -1,0 +1,10 @@
+// Exemplo de violação da regra G11 — console.log dentro de api/src/http/.
+//
+// Motivação: log é borda, não handler. A camada HTTP devolve respostas e delega
+// o resto; o diagnóstico fica na infraestrutura, não espalhado pelos handlers.
+//
+// Como aplicar (a partir da raiz):
+//   cp scripts/regras-proprias/g11-console-log.ts.modelo api/src/http/console-log-exemplo.ts
+//   bash scripts/gates.sh    # deve acusar "G11 api/src/http/console-log-exemplo.ts"
+//   rm api/src/http/console-log-exemplo.ts
+console.log('exemplo: log indevido na borda HTTP')

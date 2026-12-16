@@ -17,6 +17,8 @@
 | G8 | `web/src/api/tickets.ts` e `pages/TicketDetailPage.tsx` importam `../../../api/src/domain/ticket` (o front já importa da API!) |
 | G9 | Ciclo `ticket-service.ts` ↔ `notification-service.ts` (`formatTicketRef`) |
 | G10 | Arquivo morto `utils/legacy-sla.ts`; deps sem uso `lodash` (api) e `axios` (web); exports sem uso (`calculateSlaDeadline`, `SLA_HOURS`, etc.) |
+| G11 | `console.log` em `http/errors.ts` (linha 33) e `http/routes/health.ts` (linha 11) — log na borda |
+| G12 | **OK (0)** — `new PrismaClient()` só em `repositories/prisma.ts` e `jobs/triage-worker.ts` |
 
 **Pistas do enunciado confirmadas:** a doc mente (`npm run migrate` não existe; o comando real é `npx prisma migrate deploy`), a seed não é idempotente (usa `create`), e tudo com endereço fixo (portas 4000/5173/5432, `cors` fixo em `http://localhost:5173`, `/tmp/balcao/uploads`, `VITE_API_URL` fixo em `4000`) vira conflito na segunda cópia.
 
@@ -117,11 +119,11 @@
 - [x] Rodar `bash kit-gates/verificar.sh . "bash scripts/gates.sh"` e corrigir até **todas `barrada`**
 
 ### 2.4 Regras próprias (≥2)
-- [ ] **G11** — "Nenhum `console.log`/`console.error` em `api/src/http/`" (log é borda, não handler)
-- [ ] **G12** — "Nenhum `new PrismaClient()` fora de `api/src/repositories/` e `api/src/jobs/`"
-- [ ] Documentar motivação de cada uma (README + comentário no gate)
-- [ ] Criar **exemplo de violação versionado** para cada regra (arquivo fora de `api/src`/`web/src`, ex. patch/`.modelo` em `scripts/regras-proprias/`), com instrução de como aplicar no README
-- [ ] Conferir que aplicar o exemplo faz os gates falharem e desfazer
+- [x] **G11** — "Nenhum `console.log`/`console.error` em `api/src/http/`" (log é borda, não handler)
+- [x] **G12** — "Nenhum `new PrismaClient()` fora de `api/src/repositories/` e `api/src/jobs/`"
+- [x] Documentar motivação de cada uma (README + comentário no gate)
+- [x] Criar **exemplo de violação versionado** para cada regra (arquivo fora de `api/src`/`web/src`, ex. patch/`.modelo` em `scripts/regras-proprias/`), com instrução de como aplicar no README
+- [x] Conferir que aplicar o exemplo faz os gates falharem e desfazer
 
 ---
 
@@ -159,11 +161,14 @@
 - [ ] Remover deps sem uso `lodash` (api) e `axios` (web)
 - [ ] Revisar/remover qualquer outro export sem uso que o knip acusar
 
-### 3.7 G2/G1 — limpar `any` e tipos
+### 3.7 G11 — tirar `console.log`/`console.error` da borda
+- [ ] Remover `console.log` de `api/src/http/errors.ts` (linha 33) e `api/src/http/routes/health.ts` (linha 11); o diagnóstico vai para fora da camada http (a G12 já nasce limpa)
+
+### 3.8 G2/G1 — limpar `any` e tipos
 - [ ] Tipar `asyncHandler`, `errorHandler`, `req.user` (declaration merging do Express), serializers `toTicketJson`/`toReplyJson`, `serializeUser`, `catch (err: any)` → `unknown`
 - [ ] Corrigir erros de tipo até `tsc --noEmit` passar em api e web
 
-### 3.8 Validação de não-regressão
+### 3.9 Validação de não-regressão
 - [ ] `npm test` (unitários) verde
 - [ ] Subir e rodar a **suíte caixa-preta** do repo base contra a cópia (`blackbox/`), sem chave de IA
 

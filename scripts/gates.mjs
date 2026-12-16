@@ -21,9 +21,11 @@
 //   G8  web/ não importa arquivos de api/
 //   G9  nenhum import circular em api/src/ nem em web/src/
 //   G10 knip (arquivo/export/dependência sem uso)
+//   G11 nenhum console.log/console.error em api/src/http/
+//   G12 nenhum new PrismaClient() fora de api/src/repositories/ e api/src/jobs/
 //
 // Uso:
-//   node scripts/gates.mjs           roda todas as regras (G1–G10)
+//   node scripts/gates.mjs           roda todas as regras (G1–G12)
 //   node scripts/gates.mjs --quick   roda só G1 + G2 (tipo + lint)
 //   bash scripts/gates.sh [--quick]  wrapper em shell
 
@@ -412,6 +414,32 @@ async function ruleG10(ctx) {
   return unique(out)
 }
 
+/** G11 — nenhum console.log/console.error em api/src/http/ (log é borda, não handler). */
+async function ruleG11(ctx) {
+  const httpDir = path.join(ctx.api, 'src', 'http')
+  const out = []
+  for (const file of walkFiles(httpDir, SRC_EXTS)) {
+    if (/console\.(log|error)\b/.test(stripComments(readFileSync(file, 'utf8')))) {
+      out.push({ file: rel(file) })
+    }
+  }
+  return unique(out)
+}
+
+/** G12 — nenhum new PrismaClient() fora de api/src/repositories/ e api/src/jobs/. */
+async function ruleG12(ctx) {
+  const repositoriesDir = path.join(ctx.api, 'src', 'repositories')
+  const jobsDir = path.join(ctx.api, 'src', 'jobs')
+  const out = []
+  for (const file of walkFiles(path.join(ctx.api, 'src'), SRC_EXTS)) {
+    if (isUnder(file, repositoriesDir) || isUnder(file, jobsDir)) continue
+    if (/new\s+PrismaClient\s*\(/.test(stripComments(readFileSync(file, 'utf8')))) {
+      out.push({ file: rel(file) })
+    }
+  }
+  return unique(out)
+}
+
 const RULES = [
   { id: 'G1', label: 'tipos: tsc --noEmit em api/ e web/', quick: true, run: ruleG1 },
   { id: 'G2', label: 'lint: eslint --max-warnings 0 em api/ e web/', quick: true, run: ruleG2 },
@@ -423,6 +451,8 @@ const RULES = [
   { id: 'G8', label: 'web sem import de api/', quick: false, run: ruleG8 },
   { id: 'G9', label: 'sem import circular em api/src e web/src', quick: false, run: ruleG9 },
   { id: 'G10', label: 'código morto: knip', quick: false, run: ruleG10 },
+  { id: 'G11', label: 'sem console.log/console.error em api/src/http/', quick: false, run: ruleG11 },
+  { id: 'G12', label: 'sem new PrismaClient() fora de repositories/ e jobs/', quick: false, run: ruleG12 },
 ]
 
 // ---------------------------------------------------------------------------

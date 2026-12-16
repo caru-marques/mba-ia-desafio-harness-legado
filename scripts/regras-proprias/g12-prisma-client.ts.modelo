@@ -1,0 +1,14 @@
+// Exemplo de violação da regra G12 — new PrismaClient() fora de api/src/repositories/
+// e api/src/jobs/.
+//
+// Motivação: o acesso ao banco é responsabilidade da camada de repositórios (e do
+// worker em jobs/). Instanciar o client fora desses lugares espalha a configuração
+// de conexão e dificulta testes e a troca de fonte de dados.
+//
+// Como aplicar (a partir da raiz):
+//   cp scripts/regras-proprias/g12-prisma-client.ts.modelo api/src/utils/prisma-exemplo.ts
+//   bash scripts/gates.sh    # deve acusar "G12 api/src/utils/prisma-exemplo.ts"
+//   rm api/src/utils/prisma-exemplo.ts
+import { PrismaClient } from '@prisma/client'
+
+export const clienteExemplo = new PrismaClient()

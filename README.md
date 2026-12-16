@@ -97,3 +97,52 @@ cd blackbox && npm install && npm test
 - **Chamado fica "Em triagem" para sempre**: o worker não está rodando. Veja o passo 5.
 - **Erro de CORS no navegador**: abra o front em `http://localhost:5173`, e não em `127.0.0.1`.
 - **Os anexos sumiram**: eles ficam em `/tmp/balcao/uploads`, que é apagado quando a máquina reinicia.
+
+## Gates
+
+Rode a partir da raiz:
+
+```bash
+bash scripts/gates.sh          # todas as regras (G1–G12)
+bash scripts/gates.sh --quick  # só G1 (tipo) + G2 (lint); usado no hook de commit
+```
+
+Cada violação sai como uma linha `G<ID> <arquivo>` (e `G10 <arquivo> <dependencia>` para dependência sem uso); o comando termina com código diferente de zero se alguma regra falhar.
+
+| Regra | Ferramenta | O que impede |
+|---|---|---|
+| G1 | `tsc --noEmit` | erro de tipo em `api/` e `web/` |
+| G2 | ESLint (`--max-warnings 0`) | variável/import sem uso e `any` explícito |
+| G3 | Vitest | teste unitário da API quebrado |
+| G4 | script `gates.mjs` | import de `@prisma/client`/`repositories` em `api/src/http/` |
+| G5 | script `gates.mjs` | `process.env`/`import.meta.env` fora de `config/` |
+| G6 | script `gates.mjs` | `express`/`multer`/`http` importado em `api/src/services/` |
+| G7 | script `gates.mjs` | `openai` importado fora de `api/src/integrations/` |
+| G8 | script `gates.mjs` | `web/` importando código de `api/` |
+| G9 | script `gates.mjs` | import circular em `api/src`/`web/src` |
+| G10 | knip | arquivo/export/dependência sem uso |
+| G11 | script `gates.mjs` | `console.log`/`console.error` em `api/src/http/` |
+| G12 | script `gates.mjs` | `new PrismaClient()` fora de `api/src/repositories/` e `api/src/jobs/` |
+
+### Regras próprias (G11 e G12)
+
+- **G11 — sem `console.log`/`console.error` em `api/src/http/`.** Log é borda, não handler: a camada HTTP devolve respostas e delega o resto; o diagnóstico fica na infraestrutura (logging/middlewares), não espalhado pelos handlers.
+- **G12 — sem `new PrismaClient()` fora de `api/src/repositories/` e `api/src/jobs/`.** O acesso ao banco é responsabilidade da camada de repositórios (e do worker em `jobs/`). Instanciar o client fora desses lugares espalha a configuração de conexão e dificulta testes e a troca de fonte de dados.
+
+### Aplicando os exemplos de violação
+
+Há um exemplo versionado de cada regra própria em `scripts/regras-proprias/`. Para conferir que o gate pega, copie o exemplo para o lugar errado, rode os gates e desfaça:
+
+```bash
+# G11
+cp scripts/regras-proprias/g11-console-log.ts.modelo api/src/http/console-log-exemplo.ts
+bash scripts/gates.sh    # deve acusar "G11 api/src/http/console-log-exemplo.ts"
+rm api/src/http/console-log-exemplo.ts
+
+# G12
+cp scripts/regras-proprias/g12-prisma-client.ts.modelo api/src/utils/prisma-exemplo.ts
+bash scripts/gates.sh    # deve acusar "G12 api/src/utils/prisma-exemplo.ts"
+rm api/src/utils/prisma-exemplo.ts
+```
+
+O arquivo de exemplo não é importado por ninguém, então o knip também o acusa como código morto (`G10`); isso é esperado — a linha que importa é a da regra própria.
