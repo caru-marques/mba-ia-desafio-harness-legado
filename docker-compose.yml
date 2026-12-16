@@ -4,11 +4,16 @@ services:
     environment:
       POSTGRES_USER: balcao
       POSTGRES_PASSWORD: balcao
-      POSTGRES_DB: balcao
+      # DB_NAME é o banco da cópia (default `balcao` preserva o comportamento antigo).
+      POSTGRES_DB: ${DB_NAME:-balcao}
     ports:
-      - "5432:5432"
+      # DB_PORT é a porta do Postgres no host, mapeada para a 5432 do container.
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
 volumes:
+  # Sem `name:` fixo de propósito: o Compose prefixa o volume com o nome do
+  # projeto. Com `--project-name balcao-<COPY_ID>`, o volume vira
+  # `balcao-<COPY_ID>_pgdata`, isolando o Postgres de cada cópia automaticamente.
   pgdata:
