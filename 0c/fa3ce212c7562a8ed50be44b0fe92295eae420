@@ -1,0 +1,44 @@
+PLANO.md
+  s_d4bcc06d7d2cef::t_2b814e067ae71f 107-116
+  s_d4bcc06d7d2cef::t_991b1a55c7aaff 94
+  s_d4bcc06d7d2cef::t_ba06c457773f94 100-104
+  s_d4bcc06d7d2cef::t_7fb87e6008effb 95
+  s_49e698313da62b::t_9f02a815c2d21e 85
+  s_49e698313da62b::t_7ea16e34856cbb 87
+  s_d4bcc06d7d2cef::t_c5d65fcca9b9ab 97
+  s_49e698313da62b::t_d6be7aa5638947 84
+  s_d4bcc06d7d2cef::t_8864c885edf02f 96
+  s_49e698313da62b::t_a6f0f4f42bfb2c 83
+  s_49e698313da62b::t_baed30618ba6fd 86
+scripts/gates.mjs
+  s_d4bcc06d7d2cef::t_6df6937e65471f 311
+  s_d4bcc06d7d2cef::t_23a66cc1e9b7ff 1-12,25-29,32-35,172,211-213,216,414-415,426-498
+  s_d4bcc06d7d2cef::t_3556069227042b 273
+  s_d4bcc06d7d2cef::t_f8ace7b2be2c9e 13-24,30-31,36-171,173-210,214-215,217-272,274-310,312-413,416-425
+scripts/gates.sh
+  s_d4bcc06d7d2cef::t_be83931f6db0e7 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0cfa3ce212c7562a8ed50be44b0fe92295eae420",
+  "prompts": {},
+  "sessions": {
+    "s_49e698313da62b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15037dac-c573-4ebd-8b3b-1e9f1c47d35c",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_d4bcc06d7d2cef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "027df350-634d-443d-9770-d091f94785dd",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
