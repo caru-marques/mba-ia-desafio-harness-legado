@@ -1,0 +1,23 @@
+api/src/http/app.ts
+  s_751b1e6a8bfc3d::t_a349e8c90d01d4 12-15
+README.md
+  s_751b1e6a8bfc3d::t_1121949204a701 107
+web/vite.config.ts
+  s_751b1e6a8bfc3d::t_71eee8b960ab79 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "08bc00de55e294e7a3b18ad39ce48188c1b5316f",
+  "prompts": {},
+  "sessions": {
+    "s_751b1e6a8bfc3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed766ef3-fba6-4301-b86c-f4f6215bb7fb",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
