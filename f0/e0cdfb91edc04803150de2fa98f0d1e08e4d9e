@@ -1,0 +1,72 @@
+PLANO.md
+  s_1473b733c08c2d::t_b90ccd65f05c16 39
+  s_1473b733c08c2d::t_776a953e397f54 23
+  s_1473b733c08c2d::t_d611ce7f5fe2bd 37
+  s_49e698313da62b::t_fa5bb8e8b93e8a 50
+  s_49e698313da62b::t_3903266a4a8c2a 51
+  s_1473b733c08c2d::t_18716653c87160 41
+  s_1473b733c08c2d::t_329802aa9c8add 38
+  s_1473b733c08c2d::t_4297abe026646f 43
+  s_1473b733c08c2d::t_b444fbe9dc2188 42
+  s_49e698313da62b::t_72d2e60893eb0b 52
+  s_49e698313da62b::t_bd9cfb10345fb1 73-76
+  s_49e698313da62b::t_dd8eb7a62e369a 59-70
+  s_1473b733c08c2d::t_a72942f51a527e 40
+  s_49e698313da62b::t_f296d8b37f1d10 56
+  s_f877621ddafaec::t_d7c67340da25ed 1-10,12-22,24-36,44-49,53-54,57-58,71-72,77-78,81-211,213-214,216
+  s_49e698313da62b::t_f52d1f600d0c16 79-80
+  s_49e698313da62b::t_62afdfcc39e10d 55
+  s_1473b733c08c2d::t_0d761b772449de 212
+  s_1473b733c08c2d::t_3da302ac501461 215
+  s_1473b733c08c2d::t_283fa0380d88e1 11
+.gitignore
+  s_49e698313da62b::t_5f6b3cb8633d80 4
+scripts/lib/free-port.mjs
+  s_49e698313da62b::t_94092240d46546 1-34,44-57,65
+  s_49e698313da62b::t_be82a0cc2dc337 35-43
+  s_49e698313da62b::t_cff8085a19cbf6 58-64
+scripts/lib/state.mjs
+  s_49e698313da62b::t_6a0908d39e55e3 1-33,35-81,83-84,86-124
+  s_49e698313da62b::t_c046dafd3a27ce 82,85
+  s_49e698313da62b::t_99fd0ff26c22ef 34
+docker-compose.yml
+  s_49e698313da62b::t_c39f88da175916 7-8,10-11,16-18
+scripts/down.sh
+  s_49e698313da62b::t_153ac35ba0d30e 1-89
+scripts/up.sh
+  s_49e698313da62b::t_74b228805a7e05 1-193
+api/prisma/seed.ts
+  s_49e698313da62b::t_2b1514006204a6 7-12,20-23,31-34,42-50,52-64,66,68-83,85-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f0e0cdfb91edc04803150de2fa98f0d1e08e4d9e",
+  "prompts": {},
+  "sessions": {
+    "s_1473b733c08c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d30916eb-74d4-4377-8eae-662797e6557d",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_49e698313da62b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15037dac-c573-4ebd-8b3b-1e9f1c47d35c",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_f877621ddafaec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c72cc4b5-eda3-42dd-8899-2043eb6eed51",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
